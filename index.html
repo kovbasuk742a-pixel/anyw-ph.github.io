@@ -1,7 +1,7 @@
 <!doctype html><html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>anyw.ph — фотограф у Києві</title>
-<meta name="claude:search" content="Сайт фотографа anyw.ph у Києві: портретна, fashion та комерційна зйомка. Можна переглянути роботи та підготувати заявку на фотосесію для Instagram Direct.">
+<meta name="claude:search" content="Сайт фотографа anyw.ph у Києві: портретна, fashion та комерційна зйомка. Можна переглянути роботи та записатися на фотосесію через Instagram Direct.">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Oswald:wght@500;700&family=Caveat:wght@600&family=Unbounded:wght@300;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e6e4e1;--ink:#1c1a1a;--card:#f6f5f3;--wine:#6e1524;--on:#fff;--mute:#5f5a58;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -64,26 +64,15 @@ h2,section h2{margin:34px 0 14px!important}.flow li{padding:14px 0}.who{margin-t
 <div style="background:var(--card);padding:20px;border-top:4px solid var(--wine)"><b style="font:700 3rem Oswald,sans-serif;color:#d32f34">48 год</b><p>Якщо виникне потреба перенести зйомку, будь ласка, повідомте мене не пізніше ніж за 48 годин. У разі скасування зйомки передоплата не повертається.</p></div>
 </div><p style="font:600 1.7rem/1.3 Caveat,cursive;text-align:center">Усі деталі обговоримо індивідуально, щоб фотосесія відповідала вашим побажанням і настрою!</p>
 <h2 id="book">Запис на фотосесію</h2>
-<p><b>Записатися можна через сайт або в Direct в Instagram.</b><br>Заповніть форму нижче чи напишіть одразу:</p>
+<p><b>Записатися можна в Direct в Instagram.</b><br>Напишіть мені: обговоримо дату, час і деталі зйомки.</p>
 <p><a class="btn" href="https://ig.me/m/anyw.ph" target="_blank" rel="noopener">Записатися в Instagram Direct</a></p>
-<form id="f"><label>Тип зйомки<select name="t"><option>Індивідуальна</option><option>Парна</option><option>Комерційна</option></select></label>
-<label>Бажана дата<input type="date" name="d" required></label>
-<label>Час<select name="h"><option>Ранок</option><option>День</option><option>Вечір</option></select></label>
-<label>Ваше ім’я<input name="n" required></label>
-<label>Телефон або нік в Instagram<input name="c" required></label>
-<label>Побажання<textarea name="m" rows="3"></textarea></label>
-<button class="btn">Підготувати заявку</button></form>
-<div id="done" role="status"><p id="st"></p><pre id="out"></pre><a class="btn" href="https://ig.me/m/anyw.ph" target="_blank" rel="noopener">Відкрити Direct</a></div>
 <footer>Київ · <a href="https://instagram.com/anyw.ph" target="_blank" rel="noopener">Instagram @anyw.ph</a></footer>
 </main><script>
-const f=document.getElementById('f'),$=i=>document.getElementById(i),n=new Date();
-f.d.min=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const $=i=>document.getElementById(i);
 const z=document.createElement('dialog');z.innerHTML='<img alt="">';document.body.append(z);z.onclick=()=>z.close();
 document.querySelectorAll('.gal img').forEach(i=>{i.tabIndex=0;i.onclick=()=>{z.firstChild.src=i.src;z.firstChild.alt=i.alt;z.showModal()};i.onkeydown=e=>{if(e.key==='Enter')i.click()}});
 const R=document.querySelectorAll('.plan input');
-R.forEach(i=>i.onchange=()=>f.t.value=i.value);
-document.querySelectorAll('.plan button').forEach((b,k)=>b.onclick=()=>{R[k].checked=true;f.t.value=R[k].value;f.scrollIntoView()});
-f.t.onchange=()=>R.forEach(i=>i.checked=i.value===f.t.value);
+document.querySelectorAll('.plan button').forEach((b,k)=>b.onclick=()=>{R[k].checked=true;$('book').scrollIntoView()});
 const cv=$('wave'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function wave(ms){const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight,t=ms/1000;
 if(cv.width!==Math.round(W*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
@@ -93,9 +82,4 @@ for(let c=0;c<=48;c++){const px=c/48*W,py=H*(.08+z*.8)+Math.sin(c*.28+t*1.1+r*.3
 x.strokeStyle=`rgba(255,60,70,${.07+z*.2})`;x.stroke();x.fillStyle=`rgba(255,95,100,${.25+z*.65})`;pts.forEach(p=>x.fillRect(p[0],p[1],1+z*1.6,1+z*1.6))}
 if(!still)requestAnimationFrame(wave)}
 requestAnimationFrame(wave);
-f.onsubmit=async e=>{e.preventDefault();
-const t=`Привіт! Хочу записатися на фотосесію.\nТип: ${f.t.value}\nДата: ${f.d.value.split('-').reverse().join('.')}, ${f.h.value.toLowerCase()}\nІм’я: ${f.n.value}\nКонтакт: ${f.c.value}`+(f.m.value?`\nПобажання: ${f.m.value}`:'');
-$('out').textContent=t;$('done').style.display='block';
-try{await navigator.clipboard.writeText(t);$('st').textContent='Текст скопійовано. Вставте його в Direct і надішліть.'}catch{$('st').textContent='Скопіюйте текст нижче та надішліть його в Direct.'}
-$('done').scrollIntoView()};
 </script></body></html>
